@@ -53,3 +53,40 @@ It returns a `List<Dictionary<string, object>>`, where each element contains the
 * `"ProjData" (List<Dictionary<string, object>>)`: the projectile(s) (only 1 entry if 1 minion). Each element in the list is structured like explained in the [AddMinionInfo call](#AddMinionInfo).
 
 See [SummonersAssociationIntegrationExample.cs](https://github.com/JavidPack/SummonersAssociation/blob/1.4/SummonersAssociationIntegrationExample.cs) for the full breakdown of how to call it, store its return, and how to act on that data. You are free to copy that file into your own mod aswell.
+
+# Examples
+Here's a code snippet that can be put into a `Mod` or `ModSystem` class showcasing the calls (not feature complete)
+```cs
+if (!ModLoader.TryGetMod("SummonersAssociation", out Mod summonersAssociation))
+{
+	return;
+}
+
+summonersAssociation.Call("AddMinionInfo", ModContent.ItemType<ItemClass>(), ModContent.BuffType<BuffClass>(), ModContent.ProjectileType<ProjectileClass>());
+
+summonersAssociation.Call("AddMinionInfo", ModContent.ItemType<ItemClass>(), ModContent.BuffType<BuffClass>(), new List<int>
+{
+	ModContent.ProjectileType<ProjectileClass1>(),
+	ModContent.ProjectileType<ProjectileClass2>(),
+	ModContent.ProjectileType<ProjectileClass3>(),
+});
+
+summonersAssociation.Call("AddMinionInfo", ModContent.ItemType<ItemClass>(), ModContent.BuffType<BuffClass>(), new List<Dictionary<string, object>>
+{
+	new Dictionary<string, object>()
+	{
+		["ProjID"] = ModContent.ProjectileType<ProjectileClass1>(),
+	},
+	new Dictionary<string, object>()
+	{
+		["ProjID"] = ModContent.ProjectileType<ProjectileClass2>(),
+		["Slot"] = 0.5f,
+	},
+});
+
+summonersAssociation.Call("AddTeleportConditionMinion", ModContent.ProjectileType<ProjectileClass>());
+
+summonersAssociation.Call("AddTeleportConditionMinion", ModContent.ProjectileType<ProjectileClass>(), (Projectile p) => ((ProjectileClass)p.ModProjectile).CanTeleport);
+
+// "GetSupportedMinions" is showcased in SummonersAssociationIntegrationExample.cs
+```
