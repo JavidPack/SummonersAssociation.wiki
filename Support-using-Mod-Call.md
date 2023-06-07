@@ -33,14 +33,14 @@ new Dictionary<string, object>() {
 This is required whenever the default behavior (i.e. fetching the slot via `minionSlots`) is insufficient. It can be useful if you have a Stardust Dragon type minion (which has 4 segments, 2 of which have 0.5 slots): The default behavior would show something completely wrong on the _Summoners' Association Card_, so instead what you can do is specify one of the middle segments and give it a "Slot" of 1f, and give all other segments 0f slots.
 
 ## AddTeleportConditionMinion
-1. `int projectileID`
-2. `int projectileID, Func<Projectile, bool> condition`
+1. `"AddTeleportConditionMinion", int projectileID`
+2. `"AddTeleportConditionMinion", int projectileID, Func<Projectile, bool> condition`
 
 This call is required so that your minion will not teleport when the _Minion Control Rod_ teleport ability is used. The second variation accepts a custom condition to be able to dynamically allow or prevent it if needed.
 Examples: Storm Tiger-like "counter" projectile that is a minion but should not be teleported, or if a minion hovers over your head and should never move.
 
 ## GetSupportedMinions
-* `Mod mod, string apiVersionString`
+* `"GetSupportedMinions", Mod mod, string apiVersionString`
 
 This call lets you access all the information about minions that Summoners' Association has generated (and collected from other mods via `Mod.Call`). It should be called in `ModSystem.PostAddRecipes` instead of `PostSetupContent` to ensure it contains all info registered by other mods.
 
