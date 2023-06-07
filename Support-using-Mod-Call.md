@@ -8,6 +8,8 @@ IF something doesn't work with your minions, you'll need to use a `Mod.Call` cal
 `Mod.Call` allows for mods to communicate with each other and cooperate, more info on `Mod.Call` can be learned from the [tModLoader wiki](https://github.com/tModLoader/tModLoader/wiki/Expert-Cross-Mod-Content#call-aka-modcall-intermediate). This guide will go through each `Mod.Call` pattern and corresponding arguments in detail below.
 
 # Mod.Calls
+Disclaimer: The calls here are up-to-date with 1.4.4. If you are modding on an older version, some of the calls may be different or won't exist.
+
 ## AddMinionInfo
 1. `"AddMinionInfo", int itemID, int buffID, int projectileID`
 2. `"AddMinionInfo", int itemID, int buffID, List<int> projectileIDs`
@@ -29,3 +31,25 @@ new Dictionary<string, object>() {
 ```
 
 This is required whenever the default behavior (i.e. fetching the slot via `minionSlots`) is insufficient. It can be useful if you have a Stardust Dragon type minion (which has 4 segments, 2 of which have 0.5 slots): The default behavior would show something completely wrong on the _Summoners' Association Card_, so instead what you can do is specify one of the middle segments and give it a "Slot" of 1f, and give all other segments 0f slots.
+
+## AddTeleportConditionMinion
+1. `int projectileID`
+2. `int projectileID, Func<Projectile, bool> condition`
+
+This call is required so that your minion will not teleport when the _Minion Control Rod_ teleport ability is used. The second variation accepts a custom condition to be able to dynamically allow or prevent it if needed.
+Examples: Storm Tiger-like "counter" projectile that is a minion but should not be teleported, or if a minion hovers over your head and should never move.
+
+## GetSupportedMinions
+* `Mod mod, string apiVersionString`
+
+This call lets you access all the information about minions that Summoners' Association has generated (and collected from other mods via `Mod.Call`). It should be called in `ModSystem.PostAddRecipes` instead of `PostSetupContent` to ensure it contains all info registered by other mods.
+
+* `Mod mod`: Your own mod. usually the `Mod` property, or `this` if already in your Mod class.
+* `string apiVersionString`: The version of Summoners' Association that you have last used with your mod, in the form of `new Version(1, 2, 3, 4).ToString()`
+
+It returns a `List<Dictionary<string, object>>`, where each element contains the following info:
+* `"ItemID" (int)`: The item type
+* `"BuffID" (int)`: The buff type
+* `"ProjData" (List<Dictionary<string, object>>)`: the projectile(s) (only 1 entry if 1 minion). Each element in the list is structured like explained in the [AddMinionInfo call](#AddMinionInfo).
+
+See [SummonersAssociationIntegrationExample.cs](https://github.com/JavidPack/SummonersAssociation/blob/1.4/SummonersAssociationIntegrationExample.cs) for the full breakdown of how to call it, store its return, and how to act on that data. You are free to copy that file into your own mod aswell.
