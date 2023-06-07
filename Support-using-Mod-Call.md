@@ -18,7 +18,7 @@ This call registers a minion weapon, a minion buff, and one or multiple minion p
 
 **1.** is generally not necessary if your item it set up properly and the weapon only summons 1 minion (See the note above).
 
-**2.** is required if your item summons more than one projectile in general (i.e. all at once/cycling/random) - All minions need to be included in the call. This is not always the case though, see below.
+**2.** is required if your item summons more than one projectile in general (i.e. all at once/cycling/random) - All minions need to be included in the call.
 
 The remaining calls (**3.** and **4.**) utilize a dictionary approach to specify data about the projectile(s) via a "model", it's syntax is as follows:
 ```cs
