@@ -7,6 +7,18 @@ IF something doesn't work with your minions, you'll need to use a `Mod.Call` cal
 
 `Mod.Call` allows for mods to communicate with each other and cooperate, more info on `Mod.Call` can be learned from the [tModLoader wiki](https://github.com/tModLoader/tModLoader/wiki/Expert-Cross-Mod-Content#call-aka-modcall-intermediate). This guide will go through each `Mod.Call` pattern and corresponding arguments in detail below.
 
+# Porting
+## v0.5 (1.4.4)
+[Changes listed in this PR](https://github.com/JavidPack/SummonersAssociation/pull/16)
+* If you have any weapons that summon a non-whole number amount of minion slots on use, make sure to assign `ItemID.Sets.StaffMinionSlotsRequired[Item.type] = amount;` for your item accordingly
+* `"AddMinionInfo", int itemID, int buffID, int projectileID, float slots` becomes:
+`"AddMinionInfo", int itemID, int buffID, Dictionary<string, object> projModel`
+
+* `"AddMinionInfo", int itemID, int buffID, List<int> projectileIDs, List<float> slots` becomes:
+`"AddMinionInfo", int itemID, int buffID, List<Dictionary<string, object>> projData`
+
+* `"GetSupportedMinions"` return type is the same, except the underlying data previously storing `ProjectileIDs` and `Slots` is now unified into a single object of type `List<Dictionary<string, object>>` indexed via `"ProjData"`
+
 # Mod.Calls
 Disclaimer: The calls here are up-to-date with 1.4.4. If you are modding on an older version, some of the calls may be different or won't exist.
 
