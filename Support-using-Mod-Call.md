@@ -30,7 +30,7 @@ Disclaimer: The calls here are up-to-date with 1.4.4. If you are modding on an o
 
 This call registers a minion weapon, a minion buff, and one or multiple minion projectiles to Summoners' Association for use in various features.
 
-**1.** is generally not necessary if your item it set up properly and the weapon only summons 1 minion (See the note above).
+**1.** is generally not necessary if your item it set up properly and the weapon only summons 1 minion (See the note above, the mod auto-registers minion info like this).
 
 **2.** is required if your item summons more than one projectile in general (i.e. all at once/cycling/random) - All minions need to be included in the call.
 
