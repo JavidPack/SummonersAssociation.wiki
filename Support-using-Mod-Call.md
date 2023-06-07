@@ -24,7 +24,7 @@ The remaining calls (**3.** and **4.**) utilize a dictionary approach to specify
 ```cs
 new Dictionary<string, object>() {
     ["ProjID"] = ProjectileType<MinionProjectile>(),
-    ["Slot"] = 1f, //Optional
+    ["Slot"] = 1f, //Optional, inferred from minionSlots
 }
 ```
 
