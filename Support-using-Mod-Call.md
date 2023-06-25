@@ -3,6 +3,8 @@ Some minions are special and require a `Mod.Call` to properly display and work f
 
 **Note:** _If your simple minion is not properly displaying, first make sure your minion summon item has `buffType` set and `shoot` set to the minion projectile type. Also make sure that the projectile has `minionSlots` assigned as well._
 
+**Note:** _If your summon weapon is not appearing in the Loadout Books, make sure it has all of [these properties](https://github.com/JavidPack/SummonersAssociation/blob/f5892d82a3b358f830a4970f94b5215d3b887fb5/UI/LoadoutBookUI.cs#L473): Counts as Summon damage class, not a sentry, not a whip, has to spawn a projectile on use via `Item.shoot`. There is NO way to manually add items to the Loadout Books via calls._
+
 IF something doesn't work with your minions, you'll need to use a `Mod.Call` call in `Mod(System).PostSetupContent` to inform Summoners' Association. Make sure to follow the message format perfectly.
 
 `Mod.Call` allows for mods to communicate with each other and cooperate, more info on `Mod.Call` can be learned from the [tModLoader wiki](https://github.com/tModLoader/tModLoader/wiki/Expert-Cross-Mod-Content#call-aka-modcall-intermediate). This guide will go through each `Mod.Call` pattern and corresponding arguments in detail below.
